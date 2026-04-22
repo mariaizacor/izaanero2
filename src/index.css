@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Inter:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-historical: 'Libre Baskerville', serif;
+  --font-cuerpo: 'Inter', sans-serif;
+  
+  --color-principal: #003366;
+  --color-secundario: #C5A021;
+  --color-acento: #8B0000;
+  --color-fondo: #F4F1EA;
+  --color-texto: #1A1A1A;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    font-family: var(--font-cuerpo);
+  }
+}
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--color-fondo); }
+::-webkit-scrollbar-thumb {
+  background: var(--color-principal);
+  border-radius: 10px;
+  border: 2px solid var(--color-fondo);
+}
+
+.bubble-bot {
+  background: linear-gradient(145deg, #ffffff, #fcfcfc);
+  border-left: 5px solid var(--color-secundario);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+}
+
+.bubble-user {
+  background: var(--color-principal);
+  color: #ffffff;
+  box-shadow: 0 4px 15px rgba(0,51,102,0.2);
+}
+
+.markdown-body p { margin-bottom: 0.75rem; line-height: 1.6; }
+.markdown-body p:last-child { margin-bottom: 0; }
+.markdown-body strong { color: var(--color-acento); font-weight: 600; }
+.markdown-body em { font-family: 'Libre Baskerville', serif; color: var(--color-principal); }
+
+.dot {
+  height: 6px; width: 6px;
+  background: var(--color-secundario);
+  border-radius: 50%; margin: 0 3px;
+  animation: blink 1.2s infinite ease-in-out both;
+}
+.dot:nth-child(2) { animation-delay: 0.2s; }
+.dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes blink {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40% { transform: scale(1); opacity: 1; }
+}
